@@ -128,7 +128,9 @@ export const options = { size, angle, move, move2, camera, lens, focus, filter, 
 export type LookKey = keyof typeof options;
 export type Id<K extends LookKey> = (typeof options)[K][number]['id'];
 /** Reference picture for an option. The second move reuses the movement pictures; "none" has no picture there. */
-export const optionImage = (k: LookKey, id: string): string | null => (k === 'move2' ? (id === 'none' ? null : `/refs/move-${id}.jpg`) : `/refs/${k}-${id}.jpg`);
+/** Folder the site is served from, such as /cineprompt-studio on GitHub Pages. Empty when run locally. */
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+export const optionImage = (k: LookKey, id: string): string | null => (k === 'move2' ? (id === 'none' ? null : `${base}/refs/move-${id}.jpg`) : `${base}/refs/${k}-${id}.jpg`);
 export type Aspect = (typeof aspects)[number];
 export type Fps = (typeof fps)[number];
 export type Look = { [K in LookKey]: Id<K> } & { aspect: Aspect; fps: Fps; duration: number };
@@ -139,7 +141,7 @@ export type AssetType = 'character' | 'location' | 'prop';
 export interface Asset { type: AssetType; tag: string; desc: string }
 export interface Preset { id: string; name: string; blurb: string; look: Look; scene: Scene; img: string }
 
-const P = (id: string, name: string, blurb: string, look: Look, scene: Scene): Preset => ({ id, name, blurb, look, scene, img: '/refs/' + id + '.jpg' });
+const P = (id: string, name: string, blurb: string, look: Look, scene: Scene): Preset => ({ id, name, blurb, look, scene, img: `${base}/refs/` + id + '.jpg' });
 export const presets: readonly Preset[] = [
   P('melodrama', 'Korean Melodrama', 'Rain, warm lamps, held breath',
     { size: 'mcu', angle: 'eye', move: 'dolly-in', move2: 'handheld', camera: 'arri-alexa', lens: '50mm-cooke', focus: 'shallow', filter: 'promist-8', light: 'overcast-tungsten', stock: 'kodak-500t', aspect: '2.39:1', fps: 24, duration: 6 },

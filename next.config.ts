@@ -1,10 +1,14 @@
 import type { NextConfig } from 'next';
+import { csp } from './lib/csp';
 
-const dev = process.env.NODE_ENV === 'development';
-const csp = ["default-src 'self'", `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`, "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'", `connect-src 'self'${dev ? ' ws:' : ''}`, "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'"].join('; ');
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+// STATIC_EXPORT=1 writes plain files to out/ for static hosts such as GitHub Pages. Those hosts cannot send headers, so app/layout.tsx puts the policy in the page.
 const config: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: __dirname },
-  headers: async () => [{ source: '/:path*', headers: [{ key: 'Content-Security-Policy', value: csp }, { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }] }],
+  ...(basePath && { basePath }),
+  ...(process.env.STATIC_EXPORT ? { output: 'export' } : {
+    headers: async () => [{ source: '/:path*', headers: [{ key: 'Content-Security-Policy', value: `${csp}; frame-ancestors 'self'` }, { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }] }],
+  }),
 };
 export default config;

@@ -2,6 +2,8 @@
 
 Build prompts for AI video models by choosing from pictures. Every shot size, angle, movement, camera, lens, focus, filter, light and film stock has its own reference picture, so you can see what a choice does before you use it.
 
+**[Try it in your browser](https://satyajitrajen.github.io/cineprompt-studio/)**
+
 ![Demo: pick a look, compare lenses, preview camera moves, fix a clash and copy the prompt](docs/demo.gif)
 
 [Watch it as a sharper video (MP4)](docs/demo.mp4)
@@ -25,6 +27,8 @@ You need Node.js 22.12 or newer. The first build also needs internet access, to 
 3. `npm start`, then open http://localhost:4174
 
 Use `npm run dev` while changing code.
+
+Every push to `main` is tested and published to GitHub Pages by `.github/workflows/pages.yml`.
 
 ## Where things are
 - `lib/data.ts`: cameras, lenses, lights, film stocks and director looks
