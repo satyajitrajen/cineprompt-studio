@@ -1,0 +1,29 @@
+{
+  "name": "cineprompt-studio",
+  "version": "1.0.0",
+  "description": "Build prompts for AI video models by choosing from reference pictures",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 4174",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 4174",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "next": "^16.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
